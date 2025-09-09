@@ -1,0 +1,55 @@
+# Xcode
+.DS_Store
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/
+*.xcodeproj/xcshareddata/
+*.build/
+build/
+DerivedData/
+*.xcassets/
+*.playground/
+*.swiftpm/
+*.xccheckout
+*.xcscheme
+*.ipa
+*.app
+*.dSYM
+*.o
+*.lo
+*.la
+*.so
+*.dylib
+*.a
+*.bak
+*.orig
+*.rej
+*.swo
+*.swp
+*.pyc
+*.pyo
+*.egg-info/
+.idea/
+.vscode/
+
+# Swift Package Manager
+.swiftpm/
+Package.resolved
+
+# Carthage
+Carthage/Build/
+
+# Fastlane
+fastlane/report.xml
+fastlane/screenshots/
+fastlane/test_output/
+
+# User settings
+.localized
+
+# macOS specific
+.DS_Store
+.localized
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

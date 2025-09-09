@@ -1,13 +1,13 @@
 //
-//  ContentView.swift
+//  landmarkDetail.swift
 //  Landmarks
 //
-//  Created by haroon on 08/09/2025.
+//  Created by haroon on 09/09/2025.
 //
 
 import SwiftUI
 
-struct ContentView: View {
+struct landmarkDetail: View {
     var body: some View {
         VStack {
             
@@ -41,6 +41,10 @@ struct ContentView: View {
                                     
                 Text("Descriptive text goes here.")
                 
+                Divider()
+                
+                LandmarkRow(landmark: landmarks[0])
+                
             }
             .padding()
             
@@ -50,5 +54,5 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+    landmarkDetail()
 }
