@@ -8,27 +8,29 @@
 import SwiftUI
 
 struct landmarkDetail: View {
+    var landmark : Landmark
+    
     var body: some View {
-        VStack {
+        ScrollView {
             
-            MapView().frame(height: 300)
+            MapView(coordinates: landmark.locationCoordinates).frame(height: 300)
             
-            CircleImage()
+            CircleImage(image: landmark.image)
                 .frame(width: 300, height: 300)
                 .offset(y : -130)
                 .padding(.bottom, -130)
             
             VStack(alignment : .leading) {
-                Text("Turtle Rock")
+                Text(landmark.name)
                     .font(.title)
                 
                 HStack {
-                    Text("Joshua Tree National Park")
+                    Text(landmark.park)
                         .font(.subheadline)
                     
                     Spacer()
                     
-                    Text("California")
+                    Text(landmark.state)
                         .font(.subheadline)
                 }
                 .font(.subheadline)
@@ -36,23 +38,18 @@ struct landmarkDetail: View {
                 
                 Divider()
                 
-                Text("About Turtle Rock")
+                Text("About \(landmark.name)")
                     .font(.title2)
                                     
-                Text("Descriptive text goes here.")
-                
-                Divider()
-                
-                LandmarkRow(landmark: landmarks[0])
+                Text(landmark.description)
                 
             }
             .padding()
-            
-            Spacer()
         }
+        .navigationTitle(landmark.name)
     }
 }
 
 #Preview {
-    landmarkDetail()
+    landmarkDetail(landmark: landmarks[0])
 }
