@@ -8,9 +8,18 @@
 import SwiftUI
 
 struct landmarkDetail: View {
+    @Environment(ModelData.self) var modelData
     var landmark : Landmark
     
+    var landmarkIndex : Int {
+        modelData.landmarks.firstIndex(where: {
+            $0.id == self.landmark.id
+        })!
+    }
+    
     var body: some View {
+        @Bindable var modelData = modelData
+        
         ScrollView {
             
             MapView(coordinates: landmark.locationCoordinates).frame(height: 300)
@@ -21,8 +30,12 @@ struct landmarkDetail: View {
                 .padding(.bottom, -130)
             
             VStack(alignment : .leading) {
-                Text(landmark.name)
-                    .font(.title)
+                HStack {
+                    Text(landmark.name)
+                        .font(.title)
+                    
+                    FavouriteButton(isSet: $modelData.landmarks[landmarkIndex].isFavorite)
+                }
                 
                 HStack {
                     Text(landmark.park)
@@ -51,5 +64,7 @@ struct landmarkDetail: View {
 }
 
 #Preview {
-    landmarkDetail(landmark: landmarks[0])
+    let modelData = ModelData()
+    landmarkDetail(landmark: modelData.landmarks[0])
+        .environment(modelData)
 }
