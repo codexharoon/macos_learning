@@ -8,18 +8,30 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var selectedView : MainAreaViewType = .home
+    
     var body: some View {
         HStack(spacing: 0) {
             // sidebar
-            Sidebar()
-                .frame(minWidth : 260, maxWidth: 320)
+            Sidebar(selectedItem: $selectedView)
+                .frame(minWidth : 240, maxWidth: 320)
                 .background(Color.sidebarBg)
             
             Divider()
-                .frame(width : 2)
-                .background(Color.white.opacity(0.12))
+                .background(.white)
             
-            Sidebar()
+            Group {
+                switch selectedView {
+                case .home:
+                    MainArea()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(Color.contentBg)
+                case .task:
+                    TaskView()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(Color.contentBg)
+                }
+            }
         }
         .frame(minWidth: 1000, minHeight: 700)
     }

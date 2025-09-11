@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct Sidebar: View {
+    @Binding var selectedItem : MainAreaViewType
+    
     let items : [SidebarItemModel] = [
         .init(title: "Home", systemIcon: "house.fill"),
         .init(title: "Tasks", systemIcon: "checklist"),
@@ -36,6 +38,9 @@ struct Sidebar: View {
             .padding(.leading , 18)
             
             Divider()
+                .background(.white)
+            
+            
             Spacer()
             
             // sidebar btns
@@ -43,6 +48,13 @@ struct Sidebar: View {
             VStack(spacing: 10) {
                 ForEach(items) { item in
                     Button(action: {
+                        
+                        if item.title == "Home" {
+                            self.selectedItem = .home
+                        }
+                        else if item.title == "Tasks" {
+                            self.selectedItem = .task
+                        }
                         
                     }, label: {
                         HStack{
@@ -100,5 +112,5 @@ struct Sidebar: View {
 }
 
 #Preview {
-    Sidebar()
+    Sidebar(selectedItem: .constant(.home))
 }
