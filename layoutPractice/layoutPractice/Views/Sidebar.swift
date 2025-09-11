@@ -40,9 +40,33 @@ struct Sidebar: View {
             
             // sidebar btns
             
-            VStack() {
+            VStack(spacing: 10) {
                 ForEach(items) { item in
-                    /*@START_MENU_TOKEN@*/Text(item.title)/*@END_MENU_TOKEN@*/
+                    Button(action: {
+                        
+                    }, label: {
+                        HStack{
+                            Image(systemName: item.systemIcon)
+                                .frame(width: 28, height: 28)
+                                .font(.system(size: 18))
+                            
+                            Text(item.title)
+                                .font(.system(size: 18, weight: .regular))
+                                .lineLimit(1)
+                            
+                            Spacer()
+                            
+                        }
+                        .padding(.vertical , 10)
+                        .padding(.horizontal, 10)
+                        .background(
+                            RoundedRectangle(cornerRadius: 10)
+                                .stroke(Color.white.opacity(10),lineWidth : 1)
+                        )
+                    })
+                    .buttonStyle(.plain)
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 14)
                 }
             }
             

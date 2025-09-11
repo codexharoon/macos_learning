@@ -9,13 +9,19 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        HStack(spacing: 0) {
+            // sidebar
+            Sidebar()
+                .frame(minWidth : 260, maxWidth: 320)
+                .background(Color.sidebarBg)
+            
+            Divider()
+                .frame(width : 2)
+                .background(Color.white.opacity(0.12))
+            
+            Sidebar()
         }
-        .padding()
+        .frame(minWidth: 1000, minHeight: 700)
     }
 }
 
