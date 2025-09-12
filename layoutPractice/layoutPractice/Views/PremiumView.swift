@@ -9,6 +9,7 @@ import SwiftUI
 
 struct PremiumView: View {
     @Binding var showPremium: Bool
+    @State private var selectedPlan: Plan? = .monthly
     
     var body: some View {
         VStack {
@@ -34,9 +35,75 @@ struct PremiumView: View {
             .padding(.leading, 18)
             
             Text("Upgrade to premium")
-                .font(.largeTitle)
+                .font(.system(size: 40))
                 .fontWeight(.bold)
                 .foregroundStyle(.white)
+            
+            Spacer()
+            
+            
+            HStack(spacing: 16) {
+                ForEach(Plan.allCases, id: \.self) { plan in
+                    VStack {
+                        Text(plan.rawValue)
+                            .font(.largeTitle)
+                            .padding(.bottom , 10)
+                        
+                        // Just dummy prices
+                        Text(price(for: plan))
+                            .font(.subheadline)
+                            .padding(.bottom , 20)
+                        
+                        Text(subPrice(for: plan))
+                            .font(.system(size: 10))
+                        
+                    }
+                    .frame(width: 150, height: 130)
+                    .padding()
+                    .background(selectedPlan == plan ? Color.orange : Color.white.opacity(0.4))
+                    .cornerRadius(8)
+                    .onTapGesture {
+                        withAnimation {
+                            selectedPlan = plan
+                        }
+                    }
+                }
+            }
+            
+            
+            Button(action: {
+                // Handle subscription
+            }) {
+                VStack {
+                    if selectedPlan == .monthly {
+                        Text("Try Free For 3 Days")
+                            .font(.subheadline)
+                        Text("Then Rs 2,900 Per Month")
+                            .font(.headline)
+                    } else if selectedPlan == .weekly {
+                        Text("Subscribe Now")
+                            .font(.title2)
+                    } else if selectedPlan == .yearly {
+                        Text("Subscribe Yearly")
+                            .font(.title2)
+                    } else if selectedPlan == .lifetime {
+                        Text("Unlock Lifetime Access")
+                            .font(.title2)
+                    } else {
+                        Text("Continue") // default before selecting
+                    }
+                }
+                .foregroundColor(.white)
+                .frame(maxWidth: 220, maxHeight: 20)
+                .padding()
+                .background(Color.orange)
+                .cornerRadius(10)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .padding(.top, 20)
+
+
             
             Spacer()
         }
