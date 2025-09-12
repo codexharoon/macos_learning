@@ -37,12 +37,14 @@ struct CardView: View {
                     .padding(.vertical, 10)
                     .padding(.horizontal, 18)
                     .foregroundStyle(.black)
+                    .contentShape(Rectangle())
             })
             .buttonStyle(.plain)
             .background(
                 RoundedRectangle(cornerRadius: 10)
                     .fill(Color.lightPanel)
             )
+            
         }
         .frame(width: 220)
         .scaleEffect(self.hovered ? 1.02 : 1.0)

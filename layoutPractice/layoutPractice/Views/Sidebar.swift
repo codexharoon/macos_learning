@@ -50,10 +50,14 @@ struct Sidebar: View {
                     Button(action: {
                         
                         if item.title == "Home" {
-                            self.selectedItem = .home
+                            withAnimation {
+                                self.selectedItem = .home
+                            }
                         }
                         else if item.title == "Tasks" {
-                            self.selectedItem = .task
+                            withAnimation {
+                                self.selectedItem = .task
+                            }
                         }
                         
                     }, label: {
@@ -75,6 +79,7 @@ struct Sidebar: View {
                             RoundedRectangle(cornerRadius: 10)
                                 .stroke(Color.white.opacity(10),lineWidth : 1)
                         )
+                        .contentShape(Rectangle())
                     })
                     .buttonStyle(.plain)
                     .foregroundStyle(.white)
@@ -96,6 +101,7 @@ struct Sidebar: View {
                     .font(.system(size: 18,weight: .bold))
                     .padding(.vertical, 14)
                     .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
             })
             .buttonStyle(.plain)
             .foregroundStyle(.white)

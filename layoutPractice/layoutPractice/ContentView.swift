@@ -32,6 +32,7 @@ struct ContentView: View {
                         .background(Color.contentBg)
                 }
             }
+            .animation(.smooth, value: selectedView)
         }
         .frame(minWidth: 1000, minHeight: 700)
     }
