@@ -60,7 +60,7 @@ struct PremiumView: View {
                     }
                     .frame(width: 150, height: 130)
                     .padding()
-                    .background(selectedPlan == plan ? Color.orange : Color.white.opacity(0.4))
+                    .background(selectedPlan == plan ? Color.orangeAccent : Color.white.opacity(0.4))
                     .cornerRadius(8)
                     .onTapGesture {
                         withAnimation {
@@ -96,8 +96,10 @@ struct PremiumView: View {
                 .foregroundColor(.white)
                 .frame(maxWidth: 220, maxHeight: 20)
                 .padding()
-                .background(Color.orange)
-                .cornerRadius(10)
+                .background(
+                    RoundedRectangle(cornerRadius: 10)
+                        .fill(Color.orangeAccent)
+                )
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
