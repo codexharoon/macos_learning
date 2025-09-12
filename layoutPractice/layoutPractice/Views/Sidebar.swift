@@ -9,6 +9,7 @@ import SwiftUI
 
 struct Sidebar: View {
     @Binding var selectedItem : MainAreaViewType
+    @Binding var showPremium : Bool
     
     let items : [SidebarItemModel] = [
         .init(title: "Home", systemIcon: "house.fill"),
@@ -95,10 +96,14 @@ struct Sidebar: View {
             // sidebar bottom
             
             Button(action: {
-                //
+                withAnimation{
+                    showPremium.toggle()
+                }
+                
             }, label: {
                 Text("Upgrade to Pro")
                     .font(.system(size: 18,weight: .bold))
+                    .foregroundStyle(.white)
                     .padding(.vertical, 14)
                     .frame(maxWidth: .infinity)
                     .contentShape(Rectangle())
@@ -118,5 +123,8 @@ struct Sidebar: View {
 }
 
 #Preview {
-    Sidebar(selectedItem: .constant(.home))
+    Sidebar(
+        selectedItem: .constant(.home),
+        showPremium: .constant(false)
+    )
 }
